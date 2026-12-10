@@ -15,7 +15,7 @@ See [PLAN.md](PLAN.md) for the architecture, verified external facts, and risks.
 ## 1. Setup
 
 ```sh
-git clone https://github.com/<you>/lexifina-leads.git
+git clone https://github.com/nickmimic/lexifina-leads.git
 cd lexifina-leads
 uv venv --python 3.12 .venv                     # or: python3 -m venv .venv
 uv pip install --python .venv/bin/python \
@@ -285,6 +285,9 @@ The app adds review marking (`reviewed` / `interesting` / `dismissed` + note) st
 | [lean-us-law](https://github.com/lexifina/lean-us-law) | the fault dataset (pinned commit) | **CC0-1.0** — public domain dedication; attribute anyway |
 | [CourtListener](https://www.courtlistener.com) / Free Law Project | opinions, metadata, search | free API with a token; bulk data free; respect their terms and rate limits |
 | [global-law](https://github.com/lexifina/global-law) | law-as-git history (dating the words) | hosted MCP, no key; local clone optional |
+
+The code in this repository is **MIT licensed** — see [LICENSE](LICENSE). The dataset and
+opinion text keep their own terms, listed above.
 
 Opinion text and case metadata are quoted for research and review. This project does not
 redistribute the opinions; it links to them at CourtListener and stores text for the leads it
