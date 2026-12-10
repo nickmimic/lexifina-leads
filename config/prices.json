@@ -1,0 +1,56 @@
+{
+  "as_of": "2026-12-10",
+  "source": {
+    "anthropic": "https://www.anthropic.com/pricing",
+    "deepseek": "https://api-docs.deepseek.com/quick_start/pricing"
+  },
+  "notes": "USD per million tokens. batch_discount applies only where a batch tier exists. Vendors with peak/off-peak rates are billed by UTC hour: peak is 01:00-04:00 and 06:00-10:00 UTC Monday-Friday; every other hour is off-peak. Chinese public holidays are not modelled, so an off-peak result may occasionally be billed at peak.",
+  "batch_discount": 0.5,
+  "peak_windows_utc": [["01:00", "04:00"], ["06:00", "10:00"]],
+  "peak_weekdays_only": true,
+  "models": {
+    "claude-haiku-5-5": {
+      "label": "Claude Haiku 5.5",
+      "vendor": "anthropic",
+      "input": 0.10,
+      "output": 0.50,
+      "cache_read": 0.01,
+      "cache_write": 0.125,
+      "long_context": { "threshold_tokens": 100000, "input": 0.50, "output": 2.50, "cache_read": 0.05, "cache_write": 0.625 }
+    },
+    "claude-sonnet-5-5": {
+      "label": "Claude Sonnet 5.5",
+      "vendor": "anthropic",
+      "input": 2.00,
+      "output": 10.00,
+      "cache_read": 0.10,
+      "cache_write": 2.50
+    },
+    "claude-opus-5-5": {
+      "label": "Claude Opus 5.5",
+      "vendor": "anthropic",
+      "input": 4.00,
+      "output": 20.00,
+      "cache_read": 0.20,
+      "cache_write": 5.00
+    },
+    "deepseek-flash": {
+      "label": "DeepSeek Flash (V4.1)",
+      "vendor": "deepseek",
+      "input": 0.30,
+      "output": 1.20,
+      "cache_read": 0.006,
+      "cache_write": 0.30,
+      "off_peak": { "input": 0.15, "output": 0.60, "cache_read": 0.003, "cache_write": 0.15 }
+    },
+    "deepseek-v4-pro": {
+      "label": "DeepSeek V4 Pro",
+      "vendor": "deepseek",
+      "input": 1.32,
+      "output": 3.96,
+      "cache_read": 0.044,
+      "cache_write": 1.32,
+      "off_peak": { "input": 0.66, "output": 1.98, "cache_read": 0.022, "cache_write": 0.66 }
+    }
+  }
+}

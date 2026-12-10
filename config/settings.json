@@ -1,0 +1,78 @@
+{
+  "dataset": {
+    "repo": "lexifina/lean-us-law",
+    "commit": "715f0c4dc28b577fc60adf6a6a27e456bdeb356d",
+    "raw_base": "https://raw.githubusercontent.com"
+  },
+  "corpus_map": {
+    "usc": "usc",
+    "cfr": "cfr",
+    "pl": "statute",
+    "fr": "guidance",
+    "pres": "pres",
+    "scotus": "scotus",
+    "const": "const"
+  },
+  "law": {
+    "backend": "mcp",
+    "mcp_url": "https://global-law.lexifina.com/mcp",
+    "timeout_s": 120,
+    "max_calls_per_min": 60,
+    "max_calls_per_day": 10000,
+    "local_root": null
+  },
+  "courtlistener": {
+    "base": "https://www.courtlistener.com",
+    "api": "/api/rest/v4",
+    "timeout_s": 60,
+    "default_limits": {
+      "per_min": 5,
+      "per_hour": 50,
+      "per_day": 125
+    },
+    "snippet_chars": 500
+  },
+  "llm": {
+    "provider": "deepseek",
+    "base_url": "https://api.deepseek.com/anthropic",
+    "api_key_env": "ANTHROPIC_API_KEY",
+    "tier1_model": "deepseek-flash",
+    "tier2_model": "deepseek-v4-pro",
+    "structured_mode": "auto",
+    "supports_batch": false,
+    "tier1_max_tokens": 1500,
+    "tier2_max_tokens": 4000,
+    "max_window_chars": 12000,
+    "max_opinion_chars": 90000,
+    "use_batch_for_tier2": false,
+    "presets": {
+      "anthropic": {
+        "provider": "anthropic",
+        "base_url": null,
+        "api_key_env": "ANTHROPIC_API_KEY",
+        "tier1_model": "claude-haiku-5-5",
+        "tier2_model": "claude-sonnet-5-5",
+        "structured_mode": "native",
+        "supports_batch": true
+      },
+      "deepseek": {
+        "provider": "deepseek",
+        "base_url": "https://api.deepseek.com/anthropic",
+        "api_key_env": "ANTHROPIC_API_KEY",
+        "tier1_model": "deepseek-flash",
+        "tier2_model": "deepseek-v4-pro",
+        "structured_mode": "json",
+        "supports_batch": false
+      }
+    }
+  },
+  "cost": {
+    "soft_warning_usd": 25.0
+  },
+  "find_cases": {
+    "max_results_per_variant": 20,
+    "window_chars": 900,
+    "min_window_chars": 300,
+    "prefer_subsection_query": true
+  }
+}
